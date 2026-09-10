@@ -1,0 +1,146 @@
+@model CV.Models.CVModel
+
+@{
+    ViewData["Title"] = "SampleAuthor";
+}
+
+<!-- Buttons on the Top Left -->
+<div class="top-left-buttons">
+    <label>
+        <input type="checkbox" id="modeToggle"> Light Mode
+    </label>
+    <button onclick="printResume()">Print Resume</button>
+</div>
+
+<!-- Inverted Name & Title Block -->
+<div class="name-block">
+
+        @if (!string.IsNullOrWhiteSpace(Model.Name) || !string.IsNullOrWhiteSpace(Model.ProfessionalTitle))
+        {
+            <h1>@Model.Name</h1>
+            <p>@Model.ProfessionalTitle</p>
+        }
+</div>
+
+<div class="container">
+        @if (!string.IsNullOrWhiteSpace(Model.Email) || !string.IsNullOrWhiteSpace(Model.Phone) || !string.IsNullOrWhiteSpace(Model.Location) || !string.IsNullOrWhiteSpace(Model.LinkedIn) || !string.IsNullOrWhiteSpace(Model.Portfolio))
+        {
+            <section class="contact-info text-center section">
+                <p class="fw-bold">
+                    @if (!string.IsNullOrWhiteSpace(Model.Email))
+                    {
+                        <span>Email: <a href="mailto:@Model.Email">@Model.Email</a></span>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(Model.Phone))
+                    {
+                        <span> | Phone: @Model.Phone</span>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(Model.Location))
+                    {
+                        <span> | Location: @Model.Location</span>
+                    }
+                </p>
+                <p class="fw-bold">
+                    @if (!string.IsNullOrWhiteSpace(Model.LinkedIn))
+                    {
+                        <span>LinkedIn: <a href="@Model.LinkedIn">@Model.LinkedIn</a></span>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(Model.Portfolio))
+                    {
+                        <span> | Portfolio: <a href="@Model.Portfolio">@Model.Portfolio</a></span>
+                    }
+                </p>
+            </section>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(Model.Summary))
+        {
+            <section class="section">
+                <h2>Professional Summary</h2>
+                <p>@Model.Summary</p>
+            </section>
+        }
+
+        @if (Model.WorkExperiences != null && Model.WorkExperiences.Any())
+        {
+            <section class="section">
+                <h2>Work Experience</h2>
+                @foreach (var job in Model.WorkExperiences)
+                {
+                    <p><strong>@job.JobTitle</strong> - @job.CompanyName (@job.StartDate - @job.EndDate)</p>
+                    <ul class="list-group">
+                        @foreach (var task in job.Responsibilities)
+                        {
+                            <li class="list-group-item">@task</li>
+                        }
+                    </ul>
+                }
+            </section>
+        }
+
+        @if (Model.Educations != null && Model.Educations.Any())
+        {
+            <section class="section">
+                <h2>Education & Certifications</h2>
+                @foreach (var edu in Model.Educations)
+                {
+                    <p><strong>@edu.Degree</strong> - @edu.Institution (@edu.YearCompleted)</p>
+                }
+            </section>
+        }
+
+        @if (Model.TechnicalSkills != null && Model.TechnicalSkills.Any())
+        {
+            <section class="section">
+                <h2>Technical Skills</h2>
+                <ul class="list-group">
+                    @foreach (var skill in Model.TechnicalSkills)
+                    {
+                        <li class="list-group-item">@skill</li>
+                    }
+                </ul>
+            </section>
+        }
+
+        @if (Model.Projects != null && Model.Projects.Any())
+        {
+            <section class="section">
+                <h2>Projects & Portfolio</h2>
+                @foreach (var proj in Model.Projects)
+                {
+                    <p><strong>@proj.ProjectName</strong> - <a href="@proj.GitHubLink">@proj.GitHubLink</a></p>
+                    <p>@proj.Description</p>
+                }
+            </section>
+        }
+
+    @if (Model.Strengths != null && Model.Strengths.Any())
+    {
+        <section class="section">
+            <h2>Strengths</h2>
+            <ul class="list-group">
+                @foreach (var strength in Model.Strengths)
+                {
+                    <li class="list-group-item">
+                        <strong>@strength.s_name:</strong> @strength.s_description
+                    </li>
+                }
+            </ul>
+        </section>
+    }
+    </div>
+
+</div>
+
+<script>
+    // Light Mode Toggle
+    document.getElementById('modeToggle').addEventListener('change', function () {
+        document.body.classList.toggle('light-mode', this.checked);
+    });
+
+    // Print Resume
+    function printResume() {
+
+        window.print();
+    }
+</script>

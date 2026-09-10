@@ -1,0 +1,144 @@
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #000;
+    color: #fff;
+    padding: 20px;
+    margin: 0;
+    transition: background 0.3s, color 0.3s;
+}
+
+.container {
+    max-width: 1000px;
+    width: 90%;
+    background: black;
+    padding: 20px;
+    border-radius: 10px;
+    border: 2px solid white; /* Main CV border */
+    margin: auto;
+}
+
+/* Inverted Name & Title Block */
+.name-block {
+    background-color: white;
+    color: black;
+    padding: 20px;
+    text-align: center;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+/* Section Borders (Dark Mode) */
+.section {
+    padding: 15px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid white; /* White lines separating sections */
+}
+
+/* Technical Skills Section (Dark Mode) */
+.list-group-item {
+    background: black;
+    color: white;
+    border: 1px solid white; /* Add white borders around list items */
+}
+
+/* Light Mode Styles */
+.light-mode {
+    background-color: white;
+    color: black;
+}
+
+    .light-mode .container {
+        background-color: white;
+        border: 2px solid black;
+    }
+
+    .light-mode h2 {
+        color: black;
+    }
+
+    /* Light Mode Section Borders */
+    .light-mode .section {
+        border-bottom: 2px solid black; /* Black lines separating sections */
+    }
+
+    /* Light Mode for Name & Title Block */
+    .light-mode .name-block {
+        background-color: black;
+        color: white;
+    }
+
+    /* Light Mode for Technical Skills */
+    .light-mode .list-group-item {
+        background: white;
+        color: black;
+        border: 1px solid black; /* Black border in light mode */
+    }
+
+/* Button Styles */
+.top-left-buttons {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    display: flex;
+    flex-direction: column; /* Stack the buttons vertically */
+    gap: 10px;
+}
+
+button, input[type="checkbox"] + label {
+    background: white;
+    color: black;
+    border: 1px solid black;
+    padding: 5px 10px;
+    cursor: pointer;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.light-mode button, .light-mode input[type="checkbox"] + label {
+    background: black;
+    color: white;
+    border: 1px solid white;
+}
+
+@media print {
+    body {
+        font-size: 10px; /* Reduce font size for printing */
+        color: black; /* Ensure text prints correctly */
+        background: white !important; /* White background for print */
+    }
+
+    .container {
+        max-width: 100%; /* Use full page width */
+        width: 100%;
+        padding: 10px;
+        border: 2px solid black; /* Keep borders visible */
+    }
+
+    .section {
+        margin: 5px 0; /* Reduce spacing */
+        padding: 5px;
+    }
+
+    .list-group-item {
+        padding: 3px 5px; /* Reduce padding */
+    }
+
+    .name-block {
+        padding: 5px;
+        font-size: 1.2em; /* Slightly smaller for printing */
+    }
+
+    .top-left-buttons, #modeToggle {
+        display: none; /* Hide buttons when printing */
+    }
+
+    /* Prevent header and footer from printing */
+    @page {
+        margin: 3mm;
+    }
+}
+
+/*code assested by chatGPT and codeium*/
+
